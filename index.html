@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Earpiece</title>
+<style>
+body{font-family:sans-serif;text-align:center;padding:30px}
+button{font-size:24px;padding:20px;width:100%;margin:8px 0}
+</style>
+<h2>My Earpiece</h2>
+<button id="talk">🎤 Talk</button>
+<button id="stop">🔇 Stop</button>
+<p id="out">Tap Talk</p>
+<script>
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (!SR) out.textContent = "Please open this in Chrome.";
+else {
+  const rec = new SR();
+  rec.lang = "en-NG";
+  rec.onresult = e => {
+    const text = e.results[0][0].transcript;
+    out.textContent = "You said: " + text;
+    speechSynthesis.speak(new SpeechSynthesisUtterance("You said " + text));
+  };
+  rec.onerror = e => out.textContent = "Error: " + e.error;
+  talk.onclick = () => { speechSynthesis.cancel(); out.textContent = "Listening..."; rec.start(); };
+  stop.onclick = () => { rec.abort(); speechSynthesis.cancel(); out.textContent = "Stopped"; };
+}
+</script>
